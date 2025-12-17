@@ -1,0 +1,15 @@
+[tools]
+# Helper tools (jq is just an example)
+jq = "latest"
+
+[tasks]
+run = "dotnet run --project App.csproj"
+build = "dotnet build -c Release"
+test = "dotnet test"
+release = """
+#!/bin/bash
+VERSION=$1
+if [ -z "$VERSION" ]; then echo "Usage: mise run release v1.0.0"; exit 1; fi
+git tag -a $VERSION -m "Release $VERSION"
+git push origin $VERSION
+"""
